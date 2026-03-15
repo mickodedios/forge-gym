@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORGE — Exercise Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon"><i class="fa-solid fa-dumbbell"></i></span>
+        <span class="logo-word">FORGE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#exercises">Exercises</a></li>
+        <li><a href="#muscles">Muscles</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#tips">Tips</a></li>
+      </ul>
+      <a href="#exercises" class="nav-cta">Start Training</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#exercises" onclick="closeMobile()">Exercises</a>
+      <a href="#muscles" onclick="closeMobile()">Muscles</a>
+      <a href="#programs" onclick="closeMobile()">Programs</a>
+      <a href="#tips" onclick="closeMobile()">Tips</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-noise"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        The Complete Exercise Library
+        <span class="dot"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="line-wrap"><span class="line" data-delay="0">FORGE</span></span>
+        <span class="line-wrap"><span class="line italic-line" data-delay="0.1">YOUR</span></span>
+        <span class="line-wrap"><span class="line" data-delay="0.2">BODY</span></span>
+      </h1>
+      <p class="hero-sub">
+        Master every movement. Build every muscle. <br/>
+        Your definitive guide to gym exercises — from first rep to elite performance.
+      </p>
+      <div class="hero-actions">
+        <a href="#exercises" class="btn-primary">
+          <i class="fa-solid fa-bolt"></i> Browse Exercises
+        </a>
+        <a href="#muscles" class="btn-outline">
+          <i class="fa-solid fa-person"></i> By Muscle Group
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-num">60+</span><span class="hstat-lbl">Exercises</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-num">8</span><span class="hstat-lbl">Muscle Groups</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-num">3</span><span class="hstat-lbl">Difficulty Levels</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-ring ring-1"></div>
+      <div class="hero-ring ring-2"></div>
+      <div class="hero-ring ring-3"></div>
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=85" alt="Athlete training" />
+        <div class="hero-img-glow"></div>
+      </div>
+      <div class="float-badge fb-1"><i class="fa-solid fa-fire"></i><span>High<br>Intensity</span></div>
+      <div class="float-badge fb-2"><i class="fa-solid fa-chart-line"></i><span>Track<br>Progress</span></div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+    </div>
+  </section>
+
+  <!-- MUSCLE GROUPS -->
+  <section class="muscles-section" id="muscles">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">// MUSCLE GROUPS</span>
+        <h2 class="section-title">Train <em>Every</em> Muscle</h2>
+        <p class="section-desc">Click any muscle group to filter the exercise library instantly.</p>
+      </div>
+      <div class="muscle-grid" id="muscleGrid">
+        <button class="muscle-btn active" data-filter="all">
+          <div class="muscle-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <span>All</span>
+        </button>
+        <button class="muscle-btn" data-filter="chest">
+          <div class="muscle-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <span>Chest</span>
+        </button>
+        <button class="muscle-btn" data-filter="back">
+          <div class="muscle-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <span>Back</span>
+        </button>
+        <button class="muscle-btn" data-filter="shoulders">
+          <div class="muscle-icon"><i class="fa-solid fa-arrows-up-down-left-right"></i></div>
+          <span>Shoulders</span>
+        </button>
+        <button class="muscle-btn" data-filter="arms">
+          <div class="muscle-icon"><i class="fa-solid fa-hand-fist"></i></div>
+          <span>Arms</span>
+        </button>
+        <button class="muscle-btn" data-filter="core">
+          <div class="muscle-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span>Core</span>
+        </button>
+        <button class="muscle-btn" data-filter="legs">
+          <div class="muscle-icon"><i class="fa-solid fa-person-running"></i></div>
+          <span>Legs</span>
+        </button>
+        <button class="muscle-btn" data-filter="glutes">
+          <div class="muscle-icon"><i class="fa-solid fa-fire"></i></div>
+          <span>Glutes</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCISES -->
+  <section class="exercises-section" id="exercises">
+    <div class="container">
+      <div class="exercises-toolbar">
+        <div class="toolbar-left">
+          <span class="section-tag">// EXERCISE LIBRARY</span>
+          <h2 class="section-title">The <em>Arsenal</em></h2>
+        </div>
+        <div class="toolbar-right">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search exercises..." />
+          </div>
+          <div class="diff-filter">
+            <button class="diff-btn active" data-diff="all">All</button>
+            <button class="diff-btn" data-diff="beginner">Beginner</button>
+            <button class="diff-btn" data-diff="intermediate">Intermediate</button>
+            <button class="diff-btn" data-diff="advanced">Advanced</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercises-grid" id="exercisesGrid">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <div class="no-results" id="noResults" style="display:none;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p>No exercises found. Try a different search.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-inner" id="modalInner"></div>
+    </div>
+  </div>
+
+  <!-- PROGRAMS -->
+  <section class="programs-section" id="programs">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="section-tag">// TRAINING PROGRAMS</span>
+        <h2 class="section-title">Choose Your <em>Path</em></h2>
+        <p class="section-desc">Structured programs built around your goals and experience level.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card pc-1">
+          <div class="program-tag">Beginner</div>
+          <div class="program-num">01</div>
+          <h3>Foundation<br>Builder</h3>
+          <p>Build your base with compound movements and perfect form. 3 days per week, 45 min per session.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Full body workouts</li>
+            <li><i class="fa-solid fa-check"></i> Form-focused coaching cues</li>
+            <li><i class="fa-solid fa-check"></i> Progressive overload plan</li>
+            <li><i class="fa-solid fa-check"></i> 8-week program</li>
+          </ul>
+          <div class="program-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> 3x / week</span>
+            <span><i class="fa-solid fa-clock"></i> 45 min</span>
+            <span><i class="fa-solid fa-layer-group"></i> 8 weeks</span>
+          </div>
+          <a href="#exercises" class="program-cta">View Exercises <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="program-card pc-2">
+          <div class="program-badge">POPULAR</div>
+          <div class="program-tag">Intermediate</div>
+          <div class="program-num">02</div>
+          <h3>Hypertrophy<br>Protocol</h3>
+          <p>Maximize muscle growth with push/pull/legs split and strategic volume programming.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Push / Pull / Legs split</li>
+            <li><i class="fa-solid fa-check"></i> Volume periodization</li>
+            <li><i class="fa-solid fa-check"></i> Isolation finishers</li>
+            <li><i class="fa-solid fa-check"></i> 12-week program</li>
+          </ul>
+          <div class="program-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> 5x / week</span>
+            <span><i class="fa-solid fa-clock"></i> 60 min</span>
+            <span><i class="fa-solid fa-layer-group"></i> 12 weeks</span>
+          </div>
+          <a href="#exercises" class="program-cta">View Exercises <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="program-card pc-3">
+          <div class="program-tag">Advanced</div>
+          <div class="program-num">03</div>
+          <h3>Strength<br>Forge</h3>
+          <p>Elite-level strength training using periodized programming, heavy compound lifts, and power movements.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Powerlifting compounds</li>
+            <li><i class="fa-solid fa-check"></i> Wave-load periodization</li>
+            <li><i class="fa-solid fa-check"></i> Accessory work library</li>
+            <li><i class="fa-solid fa-check"></i> 16-week program</li>
+          </ul>
+          <div class="program-meta">
+            <span><i class="fa-solid fa-calendar-days"></i> 5x / week</span>
+            <span><i class="fa-solid fa-clock"></i> 75 min</span>
+            <span><i class="fa-solid fa-layer-group"></i> 16 weeks</span>
+          </div>
+          <a href="#exercises" class="program-cta">View Exercises <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="tips-section" id="tips">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="section-tag">// PRO TIPS</span>
+        <h2 class="section-title">Train <em>Smarter</em></h2>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-repeat"></i></div>
+          <h4>Progressive Overload</h4>
+          <p>Increase weight, reps, or sets each week by a small margin. This is the #1 driver of muscle and strength gains over time.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-moon"></i></div>
+          <h4>Prioritize Recovery</h4>
+          <p>Muscles grow during rest, not during the workout. Aim for 7–9 hours of sleep and take at least 2 rest days per week.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-utensils"></i></div>
+          <h4>Fuel Your Training</h4>
+          <p>Eat 0.7–1g of protein per pound of bodyweight. Carbs fuel your lifts; fats support hormones. Don't neglect either.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-person-walking"></i></div>
+          <h4>Warm Up Properly</h4>
+          <p>5–10 minutes of dynamic warm-up activates muscles, increases range of motion, and dramatically reduces injury risk.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h4>Track Everything</h4>
+          <p>Log your sets, reps, and weights. Data removes guesswork and makes every session intentional and measurable.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><i class="fa-solid fa-droplet"></i></div>
+          <h4>Stay Hydrated</h4>
+          <p>Drink at least 3–4 liters of water on training days. Even mild dehydration reduces performance and impairs recovery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-noise"></div>
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <span class="section-tag" style="color:var(--red)">// GET STARTED TODAY</span>
+        <h2>No Excuses.<br><em>Just Results.</em></h2>
+        <p>Every elite athlete started with one rep. Build your foundation, master the movements, and forge the body you want.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="#exercises" class="btn-primary big-btn">
+          <i class="fa-solid fa-dumbbell"></i> Start Training Now
+        </a>
+        <div class="cta-note">
+          <i class="fa-solid fa-lock"></i> Free • No account required
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <i class="fa-solid fa-dumbbell"></i>
+          <span>FORGE</span>
+        </div>
+        <p>The definitive exercise library for every athlete, at every level.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Exercises</h5>
+        <a href="#">Chest</a><a href="#">Back</a><a href="#">Shoulders</a>
+        <a href="#">Arms</a><a href="#">Core</a><a href="#">Legs</a>
+      </div>
+      <div class="footer-col">
+        <h5>Programs</h5>
+        <a href="#">Foundation Builder</a>
+        <a href="#">Hypertrophy Protocol</a>
+        <a href="#">Strength Forge</a>
+        <a href="#">Fat Loss Circuit</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="#">Training Tips</a>
+        <a href="#">Nutrition Guide</a>
+        <a href="#">Recovery Guide</a>
+        <a href="#">Glossary</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 FORGE Exercise Library. Built for athletes.</span>
+        <span>A project developed by Micko Adrielle de Dios, a student at Holy Angel University.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
